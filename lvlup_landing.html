@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Level Up Podcast — Media Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,400&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blue: #007AFF;
+    --blue-dark: #003A8C;
+    --blue-mid: #0056CC;
+    --yellow: #FFD700;
+    --dark: #080C18;
+    --dark2: #0D1628;
+    --dark3: #001440;
+    --white: #FFFFFF;
+    --gray-light: #CCDFF8;
+    --gray-mid: #88AADD;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 6vw 4rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, #0056CC33 0%, transparent 70%),
+                radial-gradient(ellipse 50% 80% at -10% 50%, #007AFF22 0%, transparent 60%);
+  }
+  .hero-top-bar {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--yellow), var(--blue), var(--yellow));
+    animation: shimmer 3s linear infinite;
+    background-size: 200% 100%;
+  }
+  @keyframes shimmer { 0%{background-position:0% 0%} 100%{background-position:200% 0%} }
+
+  .nav {
+    position: absolute; top: 1.5rem; left: 6vw; right: 6vw;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 10;
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.4rem; letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--yellow); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--gray-mid); font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .hero-content { position: relative; z-index: 2; max-width: 720px; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+    padding: 0.3em 1em; border-radius: 2px;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .hero-title .yellow { color: var(--yellow); }
+  .hero-subtitle {
+    margin-top: 1.5rem;
+    font-size: 1.15rem;
+    color: var(--gray-light);
+    line-height: 1.6;
+    max-width: 540px;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+  .hero-hosts {
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+    color: var(--gray-mid);
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+  .hero-hosts span { color: var(--blue); font-weight: 600; }
+  .hero-ctas {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+  .btn-primary {
+    background: var(--yellow); color: var(--dark);
+    font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.85em 2em;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #FFD70055; }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    font-weight: 600; font-size: 0.95rem; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.85em 2em;
+    border: 2px solid var(--blue); cursor: pointer; text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--blue); }
+
+  .hero-stats {
+    position: absolute; right: 6vw; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 1.5rem;
+    z-index: 2;
+    animation: fadeLeft 0.8s ease 0.3s both;
+  }
+  .stat-card {
+    background: #001440CC;
+    border-left: 3px solid var(--blue);
+    padding: 1rem 1.5rem;
+    min-width: 160px;
+    backdrop-filter: blur(8px);
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 2.8rem;
+    color: var(--yellow); line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--gray-mid); margin-top: 0.2rem; letter-spacing: 0.05em; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeLeft { from{opacity:0;transform:translate(24px,-50%)} to{opacity:1;transform:translate(0,-50%)} }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 6vw; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(2.5rem, 5vw, 4rem);
+    text-transform: uppercase; line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .section-title .yellow { color: var(--yellow); }
+  .divider { width: 60px; height: 4px; background: var(--yellow); margin-bottom: 2.5rem; }
+
+  /* ── ABOUT ── */
+  .about { background: var(--dark2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-text p { color: var(--gray-light); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem; }
+  .about-features { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .feat-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--dark3);
+    border-left: 3px solid var(--blue);
+  }
+  .feat-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .feat-text strong { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; color: var(--white); }
+  .feat-text span { font-size: 0.85rem; color: var(--gray-mid); }
+
+  .about-visual { display: flex; flex-direction: column; gap: 1.5rem; }
+  .big-stat {
+    background: var(--dark3);
+    border-top: 4px solid var(--blue);
+    padding: 2rem;
+    text-align: center;
+  }
+  .big-stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 5rem; color: var(--yellow); line-height: 1;
+  }
+  .big-stat-label { font-size: 0.9rem; color: var(--gray-mid); margin-top: 0.5rem; }
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .mini-stat {
+    background: var(--dark3);
+    padding: 1.25rem;
+    text-align: center;
+    border-top: 3px solid var(--blue-mid);
+  }
+  .mini-stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 2.2rem; color: var(--white); line-height: 1;
+  }
+  .mini-stat-label { font-size: 0.75rem; color: var(--gray-mid); margin-top: 0.3rem; }
+
+  /* ── AUDIENCE ── */
+  .audience { background: var(--dark); }
+  .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .aud-card {
+    background: var(--dark3);
+    padding: 1.75rem 1.5rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .aud-card:hover { transform: translateY(-4px); }
+  .aud-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--blue);
+  }
+  .aud-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .aud-title { font-weight: 700; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem; }
+  .aud-val { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.4rem; color: var(--white); }
+  .aud-desc { font-size: 0.85rem; color: var(--gray-mid); margin-top: 0.3rem; line-height: 1.5; }
+
+  /* ── SPONSORS ── */
+  .sponsors { background: var(--dark2); }
+  .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .pkg-card {
+    background: var(--dark3);
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px #00000066; }
+  .pkg-card.featured { border: 2px solid var(--blue); }
+  .pkg-card.featured .pkg-badge {
+    display: block;
+  }
+  .pkg-badge {
+    display: none;
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--yellow); color: var(--dark);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.2em 0.7em;
+  }
+  .pkg-header {
+    padding: 2rem 2rem 1.5rem;
+    background: var(--blue-dark);
+  }
+  .pkg-header.gold { background: #7A5000; }
+  .pkg-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.6rem;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .pkg-tagline { font-size: 0.85rem; color: var(--gray-light); margin-top: 0.3rem; }
+  .pkg-body { padding: 1.75rem 2rem 2rem; }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .pkg-features li {
+    font-size: 0.9rem; color: var(--gray-light);
+    padding-left: 1.4em; position: relative;
+  }
+  .pkg-features li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--yellow);
+  }
+  .pkg-cta {
+    margin-top: 2rem;
+    display: block;
+    text-align: center;
+    background: var(--blue);
+    color: var(--white);
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.9em;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .pkg-cta:hover { background: var(--blue-mid); }
+  .pkg-cta.yellow-btn { background: var(--yellow); color: var(--dark); }
+  .pkg-cta.yellow-btn:hover { background: #e6c200; }
+
+  /* ── GUESTS ── */
+  .guests { background: var(--dark); }
+  .guests-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2rem; }
+  .guests-col-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.1rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--yellow);
+    margin-bottom: 1.5rem;
+  }
+  .guest-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem;
+    background: var(--dark3);
+    border-left: 3px solid var(--blue);
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+  }
+  .guest-item:hover { border-color: var(--yellow); }
+  .guest-emoji { font-size: 1.4rem; flex-shrink: 0; }
+  .guest-text strong { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .guest-text span { font-size: 0.85rem; color: var(--gray-mid); }
+  .benefit-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem;
+    background: var(--dark3);
+    border-left: 3px solid var(--yellow);
+    margin-bottom: 1rem;
+  }
+
+  /* ── PROCESS ── */
+  .process { background: var(--dark2); }
+  .steps { display: flex; gap: 0; flex-wrap: wrap; margin-top: 3rem; }
+  .step {
+    flex: 1; min-width: 200px;
+    padding: 2rem 1.5rem;
+    background: var(--dark3);
+    border-top: 4px solid transparent;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .step:hover { border-color: var(--blue); }
+  .step-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 3rem; color: #003A8C55;
+    line-height: 1; margin-bottom: 0.75rem;
+  }
+  .step-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.85rem; color: var(--gray-mid); line-height: 1.6; }
+  .step-arrow {
+    position: absolute; right: -16px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--blue); font-size: 1.5rem; z-index: 1;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: var(--blue);
+    padding: 6rem 6vw;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-final::before {
+    content: 'LVL UP';
+    position: absolute;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 20vw;
+    color: #FFFFFF11;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .cta-final .section-title { font-size: clamp(2.5rem, 6vw, 5rem); }
+  .cta-final p { font-size: 1.15rem; color: #CCDFF8; max-width: 540px; margin: 1rem auto 2.5rem; line-height: 1.7; }
+  .contact-cards { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 3rem; }
+  .contact-card {
+    background: #00000033;
+    backdrop-filter: blur(8px);
+    padding: 1.5rem 2rem;
+    min-width: 200px;
+    text-align: center;
+    border-bottom: 3px solid var(--yellow);
+    text-decoration: none; color: var(--white);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .contact-card:hover { transform: translateY(-4px); background: #00000055; }
+  .contact-card .cc-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-light); margin-bottom: 0.4rem; }
+  .contact-card .cc-val { font-weight: 700; font-size: 1.1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #040710;
+    padding: 2rem 6vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.1rem; }
+  footer .logo span { color: var(--yellow); }
+  footer p { font-size: 0.8rem; color: var(--gray-mid); }
+
+  @media (max-width: 768px) {
+    .hero-stats { display: none; }
+    .about-grid, .guests-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .steps { flex-direction: column; }
+    .step-arrow { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-top-bar"></div>
+  <nav class="nav">
+    <div class="nav-logo">LEVEL<span>UP</span> POD</div>
+    <div class="nav-links">
+      <a href="#sponsors">Sponsors</a>
+      <a href="#invitados">Invitados</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <div class="hero-tag">📻 Media Kit 2025</div>
+    <h1 class="hero-title">
+      LEVEL<br><span class="yellow">UP</span><br>PODCAST
+    </h1>
+    <p class="hero-subtitle">
+      El podcast para jóvenes emprendedores y deportistas que quieren ir al siguiente nivel. Historias reales, mindset ganador, estrategias que funcionan.
+    </p>
+    <p class="hero-hosts">Con <span>@crecerconmathi</span> & <span>@jay.prada</span></p>
+    <div class="hero-ctas">
+      <a href="#sponsors" class="btn-primary">Ser Sponsor</a>
+      <a href="#invitados" class="btn-secondary">Participar como Invitado</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">829</div>
+      <div class="stat-label">Seguidores Instagram</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">115+</div>
+      <div class="stat-label">Episodios publicados</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">↑3.3x</div>
+      <div class="stat-label">Alcance en contenido reciente</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">Quiénes somos</div>
+      <h2 class="section-title">EL PODCAST DEL <span class="yellow">SIGUIENTE NIVEL</span></h2>
+      <div class="divider"></div>
+      <p>Level Up Podcast nació con una misión clara: darle a los jóvenes emprendedores y deportistas las herramientas, historias e inspiración que necesitan para crecer de verdad.</p>
+      <p>Cada episodio es una conversación honesta con personas que ya hicieron el camino — compartiendo sus errores, sus victorias y su mentalidad.</p>
+      <div class="about-features">
+        <div class="feat-item">
+          <div class="feat-icon">🎙️</div>
+          <div class="feat-text">
+            <strong>Formato conversacional auténtico</strong>
+            <span>Sin guiones rígidos. Conversaciones reales que conectan.</span>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🧠</div>
+          <div class="feat-text">
+            <strong>Foco en mindset y acción</strong>
+            <span>Emprendimiento, mentalidad, deportes y vida real.</span>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">📱</div>
+          <div class="feat-text">
+            <strong>Comunidad activa y comprometida</strong>
+            <span>Audiencia joven que consume, comparte y actúa.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="big-stat">
+        <div class="big-stat-num">115+</div>
+        <div class="big-stat-label">EPISODIOS PUBLICADOS</div>
+      </div>
+      <div class="stats-row">
+        <div class="mini-stat">
+          <div class="mini-stat-num">829</div>
+          <div class="mini-stat-label">Seguidores IG</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-num">↑3.3x</div>
+          <div class="mini-stat-label">Alcance reciente</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-num">ARG</div>
+          <div class="mini-stat-label">Comunidad hispana</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-num">18–30</div>
+          <div class="mini-stat-label">Rango de edad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience" id="audiencia">
+  <div class="section-label">Nuestra audiencia</div>
+  <h2 class="section-title">¿QUIÉN NOS <span class="yellow">ESCUCHA?</span></h2>
+  <div class="divider"></div>
+  <div class="audience-grid">
+    <div class="aud-card">
+      <div class="aud-icon">🎯</div>
+      <div class="aud-title">Edad</div>
+      <div class="aud-val">18 – 30 años</div>
+      <div class="aud-desc">Jóvenes en etapa de construcción personal y profesional.</div>
+    </div>
+    <div class="aud-card">
+      <div class="aud-icon">📍</div>
+      <div class="aud-title">Ubicación</div>
+      <div class="aud-val">Argentina & LATAM</div>
+      <div class="aud-desc">Comunidad hispanohablante con foco en Argentina.</div>
+    </div>
+    <div class="aud-card">
+      <div class="aud-icon">💼</div>
+      <div class="aud-title">Perfil</div>
+      <div class="aud-val">Emprendedores & Deportistas</div>
+      <div class="aud-desc">Personas que buscan activamente mejorar su vida.</div>
+    </div>
+    <div class="aud-card">
+      <div class="aud-icon">🧠</div>
+      <div class="aud-title">Intereses</div>
+      <div class="aud-val">Mindset, Negocios, Deporte</div>
+      <div class="aud-desc">Crecimiento personal, productividad, emprendimiento.</div>
+    </div>
+    <div class="aud-card">
+      <div class="aud-icon">🔥</div>
+      <div class="aud-title">Engagement</div>
+      <div class="aud-val">Alto compromiso</div>
+      <div class="aud-desc">Audiencia que escucha episodios completos y comparte.</div>
+    </div>
+    <div class="aud-card">
+      <div class="aud-icon">📲</div>
+      <div class="aud-title">Canal</div>
+      <div class="aud-val">Instagram + Audio</div>
+      <div class="aud-desc">Spotify, Apple Podcasts, YouTube y redes sociales.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORS -->
+<section class="sponsors" id="sponsors">
+  <div class="section-label">Para marcas</div>
+  <h2 class="section-title">HACÉ QUE TU MARCA <span class="yellow">SUBA DE NIVEL</span></h2>
+  <div class="divider"></div>
+  <p style="color:var(--gray-light); max-width:600px; line-height:1.7; margin-bottom:0.5rem;">
+    Tu marca frente a una audiencia joven, comprometida y en crecimiento. Los oyentes de podcasts confían en sus hosts — y esa confianza se transfiere a tus productos y servicios.
+  </p>
+  <div class="packages-grid">
+    <div class="pkg-card">
+      <div class="pkg-header">
+        <div class="pkg-name">Mención Sponsor</div>
+        <div class="pkg-tagline">Ideal para empezar</div>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>Mención al inicio del episodio</li>
+          <li>Story de agradecimiento a tu marca</li>
+          <li>Tag en el post del episodio</li>
+          <li>Swipe up / link en bio</li>
+        </ul>
+        <a href="#contacto" class="pkg-cta">Consultar</a>
+      </div>
+    </div>
+    <div class="pkg-card featured">
+      <span class="pkg-badge">Recomendado</span>
+      <div class="pkg-header">
+        <div class="pkg-name">Sponsor Principal</div>
+        <div class="pkg-tagline">Mayor visibilidad</div>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>Todo lo del pack anterior</li>
+          <li>Mención al inicio Y cierre del episodio</li>
+          <li>Reel/post dedicado a tu marca</li>
+          <li>Participación en el episodio</li>
+          <li>Banner en thumbnails</li>
+        </ul>
+        <a href="#contacto" class="pkg-cta">Consultar</a>
+      </div>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-header gold">
+        <div class="pkg-name">Partner Estratégico</div>
+        <div class="pkg-tagline">Máximo impacto</div>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>Todo lo anterior</li>
+          <li>Co-creación de contenido</li>
+          <li>Episodio especial conjunto</li>
+          <li>Presencia en todos los canales</li>
+          <li>Acuerdo mensual personalizado</li>
+        </ul>
+        <a href="#contacto" class="pkg-cta yellow-btn">Hablemos</a>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:0.8rem; color:var(--gray-mid); margin-top:1.5rem;">* Los precios y condiciones son negociables. Armamos propuestas a medida.</p>
+</section>
+
+<!-- GUESTS -->
+<section class="guests" id="invitados">
+  <div class="section-label">Para invitados</div>
+  <h2 class="section-title">TU HISTORIA PUEDE <span class="yellow">CAMBIARLE LA VIDA A ALGUIEN</span></h2>
+  <div class="divider"></div>
+  <div class="guests-grid">
+    <div>
+      <div class="guests-col-title">¿A quién buscamos?</div>
+      <div class="guest-item">
+        <div class="guest-emoji">🚀</div>
+        <div class="guest-text">
+          <strong>Emprendedores con historias reales</strong>
+          <span>Que hayan construido algo desde cero y quieran compartirlo.</span>
+        </div>
+      </div>
+      <div class="guest-item">
+        <div class="guest-emoji">⚽</div>
+        <div class="guest-text">
+          <strong>Deportistas con mentalidad ganadora</strong>
+          <span>Atletas que aplican disciplina y foco también en los negocios.</span>
+        </div>
+      </div>
+      <div class="guest-item">
+        <div class="guest-emoji">💡</div>
+        <div class="guest-text">
+          <strong>Coaches y mentores</strong>
+          <span>Referentes del desarrollo personal con experiencia práctica.</span>
+        </div>
+      </div>
+      <div class="guest-item">
+        <div class="guest-emoji">🧬</div>
+        <div class="guest-text">
+          <strong>Personas que superaron desafíos reales</strong>
+          <span>Historias de transformación que inspiran y enseñan.</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="guests-col-title">¿Qué ganás participando?</div>
+      <div class="benefit-item">
+        <div class="guest-emoji">📣</div>
+        <div class="guest-text">
+          <strong>Exposición a la comunidad LVL UP</strong>
+          <span>+800 seguidores comprometidos con el crecimiento personal.</span>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="guest-emoji">🎬</div>
+        <div class="guest-text">
+          <strong>Contenido audiovisual para tus redes</strong>
+          <span>Clips editados y graficas que podés reutilizar en tu perfil.</span>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="guest-emoji">🔗</div>
+        <div class="guest-text">
+          <strong>Links y tags en todos nuestros canales</strong>
+          <span>Post, stories, descripción del episodio y más.</span>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="guest-emoji">🌐</div>
+        <div class="guest-text">
+          <strong>Presencia en plataformas de audio</strong>
+          <span>Spotify, Apple Podcasts, YouTube y más.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="section-label">Cómo funciona</div>
+  <h2 class="section-title">EL PROCESO ES <span class="yellow">SIMPLE</span></h2>
+  <div class="divider"></div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Nos contactás</div>
+      <div class="step-desc">Escribinos por Instagram o por el formulario. Contanos quién sos y qué querés hacer.</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Charlamos</div>
+      <div class="step-desc">Una llamada rápida para conocernos, entender tu propuesta y definir los detalles.</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Armamos la propuesta</div>
+      <div class="step-desc">Definimos el formato, la fecha y lo que necesitás para que salga perfecto.</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">¡A grabar!</div>
+      <div class="step-desc">Grabamos en un ambiente cómodo y distendido. Vos solo tenés que llegar y hablar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contacto">
+  <h2 class="section-title">¿LISTO PARA<br>SUBIR DE NIVEL?</h2>
+  <p>Ya seas una marca que quiere crecer o una persona con una historia para contar — acá está tu lugar. Escribinos y arrancamos.</p>
+  <a href="https://www.instagram.com/lvlup.pod" target="_blank" class="btn-primary" style="font-size:1.05rem; padding:1em 2.5em;">Escribinos en Instagram</a>
+  <div class="contact-cards">
+    <a href="https://www.instagram.com/lvlup.pod" target="_blank" class="contact-card">
+      <div class="cc-label">📸 Instagram</div>
+      <div class="cc-val">@lvlup.pod</div>
+    </a>
+    <a href="https://linktr.ee/lvluppodcast" target="_blank" class="contact-card">
+      <div class="cc-label">🌐 Linktree</div>
+      <div class="cc-val">linktr.ee/lvluppodcast</div>
+    </a>
+    <a href="https://www.instagram.com/crecerconmathi" target="_blank" class="contact-card">
+      <div class="cc-label">🎙️ Host</div>
+      <div class="cc-val">@crecerconmathi</div>
+    </a>
+    <a href="https://www.instagram.com/jay.prada" target="_blank" class="contact-card">
+      <div class="cc-label">🎙️ Host</div>
+      <div class="cc-val">@jay.prada</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">LEVEL<span>UP</span> PODCAST</div>
+  <p>© 2025 Level Up Podcast · @lvlup.pod · instagram.com/lvlup.pod</p>
+</footer>
+
+</body>
+</html>
